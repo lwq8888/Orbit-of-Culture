@@ -337,7 +337,8 @@ function cineTo(dest){
 /* the 1920×945 Figma console is scaled as one piece to fit the viewport at every width */
 function fitConsole(){const st=$('#cstage'),c=$('#console');if(!st||!c)return;
   const W=1920,H=945,aw=st.clientWidth,ah=Math.max(200,innerHeight-($('#hd').offsetHeight||0)-($('#steps').offsetHeight||0));
- const k=Math.min(aw/W,ah/H);c.style.setProperty('--k',k);st.style.height=(H*k)+'px';c.style.top='0px'}
+ const k=Math.min(aw/W,ah/H);c.style.setProperty('--k',k);st.style.height=(H*k)+'px';c.style.top='0px';
+ st.style.marginTop=Math.max(0,Math.round((ah-H*k-36)/2))+'px'}
 addEventListener('resize',()=>{if($('#cstage'))fitConsole()});
 
 /* Staff ID card, redrawn as vector from the Figma card art so it stays sharp at any size */
@@ -1506,3 +1507,5 @@ render();
 }
 /* once the page fade-in ends, drop the animation so the scaled stage is not kept on a GPU layer (keeps text sharp) */
 document.addEventListener('animationend',e=>{const t=e.target;if(t.classList&&t.classList.contains('fade')&&e.animationName==='fade')t.style.animation='none'});
+/* rotate-your-device screen for upright phones and tablets (shown by CSS only in portrait) */
+document.body.insertAdjacentHTML('beforeend','<div id="rot" role="alert"><img src="a/oc-logo-sm.webp" alt="Orbit of Culture"><i class="ph" aria-hidden="true"></i><b>Please rotate your device</b><p>Orbit of Culture is made for wide screens. Turn your phone or tablet sideways to start the mission.</p></div>');
