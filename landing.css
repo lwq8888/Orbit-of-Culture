@@ -1467,3 +1467,7 @@ body.shpg main{max-width:none;padding:0}
 .sh-tc .sh-go,.sh-rp .sh-go{background:radial-gradient(ellipse farthest-side at 50% 50%,#f08cc4 0%,#e065a6 100%);box-shadow:inset 0 0 0 2px #ffffff40,0 0 14px #e065a68c;color:#fff}
 @media (min-width:700px){.sh{padding-top:40px}.sh-h{font-size:30px}}
 body.shpg header,body.shpg #steps{display:none!important}
+
+/* keep the recoded-signal pieces inside their thumbnail, so pop-up overlays (big QR) cover them */
+.comp{isolation:isolate}
+.rpv .rpv-in{z-index:0;isolation:isolate}
