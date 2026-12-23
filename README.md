@@ -1,6 +1,6 @@
-# The Orbit of Culture
+# Orbit of Culture
 
-Final-year-project website for The Orbit of Culture.
+Final-year-project website for Orbit of Culture.
 
 It is a static site with no build step. Open `index.html` through any web server, for example:
 
