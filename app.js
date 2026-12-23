@@ -1316,7 +1316,7 @@ function reportSave(){const c=$('#console');if(!c)return;
  const me=c.querySelector('.r2-me').cloneNode(true),doc=c.querySelector('.r2-doc').cloneNode(true);
  [me,doc].forEach(n=>{n.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));n.querySelectorAll('.r2-dl').forEach(e=>e.remove());
   n.querySelectorAll('button').forEach(b=>{b.tabIndex=-1;b.setAttribute('aria-hidden','true');b.removeAttribute('data-save')})});
- const url=shareURL(payload('report',true));
+ const url=shareURL(Object.assign(payload('report',true),{v3:1,n:S.name,i:S.id,nr:(S.planets.nexus||{}).reflection??null,tr:(S.planets.tact||{}).reflection??null}));
  $('#dlg').innerHTML=`<div class="dialog rpv-d" role="dialog" aria-modal="true" aria-label="Save your final report"><div class="rpv nxp rpp rp2" id="rpv">
   <button class="rpv-qr" id="rpvqr" aria-label="Show the QR code bigger to scan"></button>
   <p class="rpv-tip">Click the QR code and<br>scan to save your image.</p>
@@ -1487,8 +1487,23 @@ function shareView(){const d=SHARED,k=TITLES[d.k]?d.k:'nexus',home=location.orig
  <button class="sh-sv" id="sdl" disabled>Save ${esc(SAVETITLE[k]==='Report'?'My Report':'My '+SAVETITLE[k])}</button>
  <p class="sh-note">If nothing happens, press and hold the picture and choose Save Image / Add to Photos.</p>
  <a class="sh-go" href="${home}">Explore Orbit of Culture <small>▶</small></a></div>`}
+/* report from a QR: build the report page from the QR data (not saved anywhere), off screen at full size, and capture it like Save Report */
+async function sharedReport(d){const keep=S;
+ S=Object.assign(fresh(),{name:d.n||'',id:d.i||'',base:d.b||0,equip:d.e||null,planets:{
+  nexus:{started:true,complete:true,reflection:d.nr??null,pieces:(d.g||[]).map(q=>({f:q[0],x:q[1],y:q[2],s:q[3],r:q[4]}))},
+  ark:{started:true,complete:true,object:d.o??0,conn:(d.c||[]).map(i=>CN[i]),tier:d.l??0},
+  tact:{started:true,complete:true,reflection:d.tr??null,marks:(d.m||[]).map(z=>({s:z[0],x:z[1],y:z[2],r:z[3]}))}}});
+ let html='';try{html=R.report()}finally{S=keep}
+ const box=document.createElement('div');box.style.cssText='position:fixed;left:-30000px;top:0;width:1920px;pointer-events:none';box.setAttribute('aria-hidden','true');box.innerHTML=html;document.body.appendChild(box);
+ const c=box.querySelector('#console');c.style.setProperty('--k','1');c.removeAttribute('id');box.querySelector('.cstage').classList.remove('fade');box.querySelector('.cstage').removeAttribute('id');
+ await document.fonts.ready;await Promise.all([...box.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+ let cv;try{cv=await htmlToImage.toCanvas(c,{width:1920,height:830,pixelRatio:2,cacheBust:false,
+  style:{transform:'none',left:'0',top:'0',marginLeft:'0',background:'linear-gradient(180deg,#b19ccb 0%,#4f3a79 16%,#4f3a79 90%,#6a5590 100%)'},
+  filter:n=>!(n.classList&&(n.classList.contains('r2-save')||n.classList.contains('r2-go')||n.classList.contains('r2-dl')||n.classList.contains('r2-wb')))})}
+ catch(e){cv=await makeImage(d)}finally{box.remove()}
+ return cv}
 async function shareOn(){const d=SHARED;if(!d.k||!TITLES[d.k])return;document.body.classList.add('shpg');
- const cv=d.v2?(d.k==='ark'?await akSheet(d,true):d.k==='tact'?await tcSheet(d,true):await nxSheet(d,true)):await makeImage(d);
+ const cv=d.k==='report'&&d.v3?await sharedReport(d):d.v2?(d.k==='ark'?await akSheet(d,true):d.k==='tact'?await tcSheet(d,true):await nxSheet(d,true)):await makeImage(d);
  const w=$('#shotw');if(!w)return;w.innerHTML=`<img src="${cv.toDataURL('image/png')}" alt="${esc(TITLES[d.k])}">`;
  const blob=await new Promise(r=>cv.toBlob(r,'image/png')),b=$('#sdl'),lab=b.textContent;b.disabled=false;
  b.onclick=async()=>{b.disabled=true;const ok=await saveImage(cv,`orbit-of-culture-${d.k}.png`,blob);b.disabled=false;b.textContent=ok?'Saved ✓':lab;if(ok)setTimeout(()=>{b.textContent=lab},2500)}}
