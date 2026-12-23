@@ -1166,11 +1166,16 @@ R['tact-play'].on=()=>{fitConsole();
  for(const [k,sd] of Object.entries(sides)){const z=sd.zone,gh=document.createElement('div');gh.className='ghost';gh.hidden=true;(k==='b'?$('#bmks').parentNode:z).appendChild(gh);
   const pt=e=>{const r=z.getBoundingClientRect();return [(e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100]};
   const ghost=()=>{const p=tc.pend&&tc.pend.k===k?tc.pend:null;if(tc.act==null||!p){gh.hidden=true;return}gh.hidden=false;gh.style.left=p.x+'%';gh.style.top=p.y+'%';gh.style.width=tw(tc.act)+'%';gh.style.setProperty('--r',tc.rot+'deg');
-   if(gh.dataset.s!=String(tc.act)){gh.dataset.s=tc.act;gh.innerHTML=`<img src="${STAMPS[tc.act]}" alt="" draggable="false"><span class="g-rot" title="Drag to rotate" aria-hidden="true"></span><span class="g-del" title="Cancel this stamp" aria-hidden="true"></span>`;gh.setAttribute('role','button');gh.setAttribute('aria-label',`${STN[tc.act]} stamp, placed. Click to stamp it.`)}};
+   if(gh.dataset.s!=String(tc.act)){gh.dataset.s=tc.act;gh.innerHTML=`<img src="${STAMPS[tc.act]}" alt="" draggable="false"><span class="g-rot" title="Drag to rotate" aria-hidden="true"><em>Rotate</em></span><span class="g-del" title="Cancel this stamp" aria-hidden="true"></span>`;gh.setAttribute('role','button');gh.setAttribute('aria-label',`${STN[tc.act]} stamp, placed. Click to stamp it.`)}};
   ghs.push(ghost);
+  const hv=document.createElement('div');hv.className='hov';hv.hidden=true;hv.setAttribute('aria-hidden','true');(k==='b'?$('#bmks').parentNode:z).appendChild(hv);
+  const hover=e=>{if(tc.act==null||tc.pend||e.pointerType==='touch'||e.target.closest('textarea,button,.tca-pk,.ghost')||tc[sd.arr].length>=TC_MAX){hv.hidden=true;return}
+   if(hv.dataset.s!=String(tc.act)){hv.dataset.s=tc.act;hv.innerHTML=`<img src="${STAMPS[tc.act]}" alt="" draggable="false">`}
+   const [x,y]=pt(e);hv.style.left=clampN(x,0,100)+'%';hv.style.top=clampN(y,0,100)+'%';hv.style.width=tw(tc.act)+'%';hv.hidden=false};
+  z.addEventListener('pointermove',hover);z.addEventListener('pointerleave',()=>{hv.hidden=true});
   const need=()=>{if(tc.act==null){say(tc.pick.length<3?'Pick three stamps from the Stamps box first.':'Pick one of your three stamps first.');draw();return false}
    if(tc[sd.arr].length>=TC_MAX){say(`This side holds up to ${TC_MAX} stamps.`);draw();return false}return true};
-  const place=(x,y)=>{if(!need())return;sfx('place');tc.pend={k,x:clampN(x,0,100),y:clampN(y,0,100)};say(`Placed. Drag the arrow to rotate, click × to cancel, or click the stamp again to stamp it.`);draw()};
+  const place=(x,y)=>{if(!need())return;hv.hidden=true;sfx('place');tc.pend={k,x:clampN(x,0,100),y:clampN(y,0,100)};say(`Placed. Drag the arrow to rotate, click × to cancel, or click the stamp again to stamp it.`);draw()};
   const stamp=()=>{const p=tc.pend;if(!p||p.k!==k||!need())return;sfx('stamp');tc[sd.arr].push({s:tc.act,x:p.x,y:p.y,r:tc.rot});tc.hist.push(k);tc.pend=null;tc.rot=0;say('Stamped! Click the postcard to place the next one.');draw();
    const el=$(`#${k==='b'?'bmks':'mks'} .mark[data-i="${tc[sd.arr].length-1}"]`);if(el)el.classList.add('thunk')};
   let rd=null;
