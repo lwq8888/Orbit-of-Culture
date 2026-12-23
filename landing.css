@@ -1472,22 +1472,6 @@ body.shpg header,body.shpg #steps{display:none!important}
 .comp{isolation:isolate}
 .rpv .rpv-in{z-index:0;isolation:isolate}
 
-/* TACT: step guide (choose, place, rotate, stamp); the current step lights up in pink */
-.tca .tca-steps{position:absolute;left:520px;top:838px;width:1150px;height:46px;margin:0;padding:0;list-style:none;display:flex;align-items:center;gap:26px;counter-reset:none}
-.tca .tca-steps li{position:relative;flex:none;display:flex;align-items:center;gap:10px;height:42px;padding:0 18px 0 6px;box-sizing:border-box;border:1.5px solid #ffffffa6;border-radius:999px;
- font:700 17px/1 var(--m);color:#ffffffbf;letter-spacing:.01em;white-space:nowrap;transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
-.tca .tca-steps li b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ffffff26;color:#fff;font:700 16px/1 var(--m)}
-.tca .tca-steps li i{font-style:normal;font-size:1.15em}
-.tca .tca-steps li+li::before{content:"\25b8";position:absolute;left:-20px;top:50%;translate:0 -50%;color:#ffffff80;font-size:14px}
-.tca .tca-steps li.on{border-color:transparent;color:#fff;box-shadow:0 0 6px #fff;background:radial-gradient(58% 50% at 50% 50%,#eca7ca 0%,#e686b8 50%,#e065a6 100%);animation:tcstep 1.6s ease-in-out infinite}
-.tca .tca-steps li.on b{background:#fff;color:#e065a6}
-.tca .tca-steps li.done{opacity:.55}.tca .tca-steps li.done b{background:#c2f99f;color:#1b1c4b}
-@keyframes tcstep{50%{box-shadow:0 0 16px #ff9fd2}}
-@media (prefers-reduced-motion:reduce){.tca .tca-steps li.on{animation:none}}
-.tca .tca-steps{left:450px;top:834px;width:auto;gap:24px}
-.tca .tca-steps li{font-size:15px;height:40px;padding:0 16px 0 5px;gap:9px}
-.tca .tca-steps li b{width:28px;height:28px;font-size:14px}
-.tca .tca-tip{width:380px}
 
 /* TACT: after choosing a stamp, a see-through copy follows the mouse over the postcard; once placed, the handle says Rotate */
 .tca .hov{position:absolute;translate:-50% -50%;pointer-events:none;z-index:49;opacity:.35}

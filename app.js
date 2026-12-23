@@ -1136,7 +1136,6 @@ R['tact-play']=()=>{if(!S.id){go('register');return ''}setAcc('#ff5cb8','#d94bd6
   <button class="tca-ps" id="tcps" aria-label="Pick a postage stamp"><span>Click to<br>pick stamp</span></button>
   <div class="tca-pk" id="tcpk" hidden role="dialog" aria-label="Pick a postage stamp">${TPS.map((s,k)=>`<button data-ps="${k}" aria-label="${TPSN[k]} postage stamp"><img src="${s}" alt="" draggable="false"></button>`).join('')}</div>
   <textarea class="tca-nt" id="tcnt" maxlength="110" rows="5" placeholder="Write something for yourself" aria-label="Write something for yourself"></textarea></div>
- <ol class="tca-steps" id="tcsteps" aria-label="How to stamp"><li data-st="1"><b>1</b>Choose a stamp</li><li data-st="2"><b>2</b>Click postcard to place</li><li data-st="3"><b>3</b>Drag <i aria-hidden="true">↻</i> to rotate</li><li data-st="4"><b>4</b>Click stamp to stamp</li></ol>
  <p class="tca-ct" id="ct" aria-live="polite">Stamps Selected: 0/3</p><p class="tca-tip" id="tn" aria-live="polite"></p>
  <button class="nstart tca-fin" id="dn" disabled>FINISH <small>▶</small></button>
  </div></div>`};
@@ -1149,7 +1148,6 @@ R['tact-play'].on=()=>{fitConsole();
   $('#mks').innerHTML=marksHTML(tc.marks);$('#bmks').innerHTML=marksHTML(tc.bmarks);
   $('#dn').disabled=!tc.marks.length&&!tc.bmarks.length;$('#zoneb').classList.toggle('ready',tc.act!=null);if(tc.ghost)tc.ghost();
   zone.classList.toggle('ready',tc.act!=null);
-  {const cur=tc.act==null?1:!tc.pend?2:3,any=tc.marks.length+tc.bmarks.length>0;$$('#tcsteps li').forEach(li=>{const st=+li.dataset.st;li.classList.toggle('on',cur===3?st>=3:st===cur);li.classList.toggle('done',st<cur||(cur<3&&st>=3&&any&&st>cur))})}
   if(!$('#tn').dataset.keep)tip(tc.act==null?(n<3?`Pick ${3-n} more stamp${3-n>1?'s':''} from the Stamps box.`:'Pick one of your three stamps to keep stamping.'):`${STN[tc.act]} is ready. ${touch?'Tap':'Click'} the front or back of the postcard to place it.${n<3?` You can pick ${3-n} more.`:''}`);
   delete $('#tn').dataset.keep};
  tc.draw=draw;
