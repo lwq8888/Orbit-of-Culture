@@ -1478,17 +1478,26 @@ async function saveDialog(kind,back){
  const cv=kind==='report'?await reportShot():await makeImage(d);const w=$('#shotw');if(!w)return;w.innerHTML=`<img class="shot" src="${cv.toDataURL('image/png')}" alt="${TITLES[kind]} image">`;
  const b=$('#sdl');b.disabled=false;b.onclick=()=>saveImage(cv,fname);
 }
-function shareView(){const d=SHARED;return `<div class="fade" style="max-width:560px;margin:0 auto;text-align:center"><p class="sub">Orbit of Culture · shared copy</p><h2>${esc(TITLES[d.k]||'Your creation')}</h2>
- <div id="shotw" style="margin:12px 0"><p class="note">Preparing your image…</p></div>
- <button class="btn wide" id="sdl" disabled>⬇ Save to my phone</button><p class="note" style="margin-top:8px">If nothing happens, press and hold the picture and choose Save Image.</p>
- <a class="btn ghost" href="${location.origin+location.pathname}" style="margin-top:12px;display:flex;width:100%;--acc:#a99bff">Explore Orbit of Culture</a></div>`}
-async function shareOn(){const d=SHARED;if(!d.k||!TITLES[d.k])return;const cv=d.v2?(d.k==='ark'?await akSheet(d,true):d.k==='tact'?await tcSheet(d,true):await nxSheet(d,true)):await makeImage(d);$('#shotw').innerHTML=`<img class="shot" src="${cv.toDataURL('image/png')}" alt="">`;const b=$('#sdl');b.disabled=false;b.onclick=()=>saveImage(cv,`orbit-of-culture-${d.k}.png`)}
+/* scan page (opened from a QR code on a phone): works upright, no rotate screen; the same picture as the Learning Reveal and the same buttons */
+const SHC={nexus:'nx',ark:'ak',tact:'tc',report:'rp'};
+function shareView(){const d=SHARED,k=TITLES[d.k]?d.k:'nexus',home=location.origin+location.pathname;
+ return `<div class="sh sh-${SHC[k]}"><a class="sh-logo" href="${home}"><img src="a/oc-logo-sm.webp" alt="Orbit of Culture" width="186" height="83"></a>
+ <p class="sh-k">${k==='report'?'Research Report':esc(P[k].id+' · '+P[k].act)}</p><h1 class="sh-h">${esc(TITLES[k])}</h1>
+ <div class="sh-pic" id="shotw"><p class="sh-wait">Preparing your picture…</p></div>
+ <button class="sh-sv" id="sdl" disabled>Save ${esc(SAVETITLE[k]==='Report'?'My Report':'My '+SAVETITLE[k])}</button>
+ <p class="sh-note">If nothing happens, press and hold the picture and choose Save Image / Add to Photos.</p>
+ <a class="sh-go" href="${home}">Explore Orbit of Culture <small>▶</small></a></div>`}
+async function shareOn(){const d=SHARED;if(!d.k||!TITLES[d.k])return;document.body.classList.add('shpg');
+ const cv=d.v2?(d.k==='ark'?await akSheet(d,true):d.k==='tact'?await tcSheet(d,true):await nxSheet(d,true)):await makeImage(d);
+ const w=$('#shotw');if(!w)return;w.innerHTML=`<img src="${cv.toDataURL('image/png')}" alt="${esc(TITLES[d.k])}">`;
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png')),b=$('#sdl'),lab=b.textContent;b.disabled=false;
+ b.onclick=async()=>{b.disabled=true;const ok=await saveImage(cv,`orbit-of-culture-${d.k}.png`,blob);b.disabled=false;b.textContent=ok?'Saved ✓':lab;if(ok)setTimeout(()=>{b.textContent=lab},2500)}}
 
 /* router */
 function fitVars(){const c=($('#hd').offsetHeight||0)+($('#steps').offsetHeight||0);document.documentElement.style.setProperty('--chrome',c+'px')}
 addEventListener('resize',fitVars);
 function render(){
- if(SHARED){$('#hd').innerHTML=`<a class="logo" href="${location.origin+location.pathname}">${I.logo}<span>ORBIT OF CULTURE<small>SHARED COPY</small></span></a>`;$('#steps').innerHTML='';$('#app').innerHTML=shareView();shareOn();return}
+ if(SHARED){$('#hd').innerHTML='';$('#hd').hidden=true;$('#steps').innerHTML='';$('#app').innerHTML=shareView();shareOn();return}
  const h=(location.hash||'#home').slice(1);const key=R[h]?h:'home';const f=R[key];
  if(key!=='hub')cancelAnimationFrame(raf);
  const html=f();if(!html)return;
@@ -1502,7 +1511,7 @@ addEventListener('hashchange',()=>{const h=location.hash;closeDlg();const m=$('#
  if(h==='#quiz'){qi=0;ans=null}if(h==='#briefing')bs=0;if(h==='#nexus-play')nx=newNx();if(h==='#ark-play')ak=newAk();
  render();scrollTo(0,0)});
 
-window.__orbit={get S(){return S},Music,saveDialog,payload,shareURL,startOver,nx:()=>nx,tc:()=>tc,wall:wallGet};/* test hook */
+window.__orbit={get S(){return S},nxShareURL,nxData,akData,tcData,Music,saveDialog,payload,shareURL,startOver,nx:()=>nx,tc:()=>tc,wall:wallGet};/* test hook */
 render();
 }
 /* once the page fade-in ends, drop the animation so the scaled stage is not kept on a GPU layer (keeps text sharp) */
