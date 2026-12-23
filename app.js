@@ -1537,3 +1537,6 @@ render();
 document.addEventListener('animationend',e=>{const t=e.target;if(t.classList&&t.classList.contains('fade')&&e.animationName==='fade')t.style.animation='none'});
 /* rotate-your-device screen for upright phones and tablets (shown by CSS only in portrait) */
 document.body.insertAdjacentHTML('beforeend','<div id="rot" role="alert"><img src="a/oc-logo-sm.webp" alt="Orbit of Culture"><i class="ph" aria-hidden="true"></i><b>Please rotate your device</b><p>Orbit of Culture is made for wide screens. Turn your phone or tablet sideways to start the mission.</p></div>');
+/* if an image fails to load (slow or dropped connection), try it once more; and fetch the achievement pictures early */
+document.addEventListener('error',e=>{const i=e.target;if(!(i instanceof HTMLImageElement)||i.dataset.retry||!i.src||i.src.startsWith('data:'))return;i.dataset.retry=1;setTimeout(()=>{i.src=i.src+(i.src.includes('?')?'&':'?')+'r=1'},400)},true);
+addEventListener('load',()=>setTimeout(()=>{['nexus','ark','tact'].forEach(k=>[0,1].forEach(b=>{const im=new Image();im.src=`a/reg/ach-${b}-${k}.webp`}))},1500));
