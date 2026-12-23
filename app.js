@@ -99,6 +99,7 @@ astro:`<svg viewBox="0 0 60 80" aria-hidden="true"><rect x="16" y="40" width="28
 /* ---------- helpers ---------- */
 const done=k=>!!(S.planets[k]&&S.planets[k].complete);
 const allDone=()=>ORDER.every(done);
+const hubOK=()=>!!S.id&&S.before!=null;/* registered and finished the Mission Briefing */
 const go=h=>{location.hash=h};
 const setAcc=(c,c2)=>{document.documentElement.style.setProperty('--acc',c||'#3fd8ff');document.documentElement.style.setProperty('--acc2',c2||'#a99bff')};
 const statusHTML=()=>ORDER.map(k=>`<span class="${done(k)?'d':''}">${P[k].id} ${done(k)?'✓':'○'}</span>`).join('<br>');
@@ -120,10 +121,10 @@ const PCOL={nexus:['#3fd8ff','#a99bff'],ark:['#ffb534','#ff8a4c'],tact:['#ff5cb8
 /* ---------- header: one nav on every page ---------- */
 function header(h){
  const sec=h==='home'?'home':['report','quiz','complete'].includes(h)?'report':['register','briefing'].includes(h)?'':'hub';
- const lock=!allDone();
+ const lock=!allDone(),hlock=!hubOK();
  const links=[['home','Home'],['hub','Orbit Hub'],['report','Final Report']];
  $('#hd').innerHTML=`<a class="logo" href="#home" aria-label="Orbit of Culture, home"><img src="a/oc-logo-sm.webp" alt="" width="186" height="83"></a><i class="hdiv" aria-hidden="true"></i>
- <nav class="main" aria-label="Main">${links.map(([k,t])=>`<a href="#${k}" class="${sec===k?'on':''} ${k==='report'&&lock?'lock':''}" ${k==='report'&&lock?'title="Complete all three planets to unlock the report"':''}>${t}</a>`).join('')}<a href="#" id="pm" aria-haspopup="true">Pages <span class="tri" aria-hidden="true">▼</span></a></nav>
+ <nav class="main" aria-label="Main">${links.map(([k,t])=>`<a href="#${k}" class="${sec===k?'on':''} ${(k==='report'&&lock)||(k==='hub'&&hlock)?'lock':''}" ${k==='report'&&lock?'title="Complete all three planets to unlock the report"':k==='hub'&&hlock?'title="Finish Registration and the Mission Briefing to unlock the Orbit Hub"':''}>${t}</a>`).join('')}<a href="#" id="pm" aria-haspopup="true">Pages <span class="tri" aria-hidden="true">▼</span></a></nav>
  ${S.id&&S.name.trim()&&h!=='register'?`<div class="hres" aria-label="Researcher ${esc(S.name.trim())}, ID ${esc(S.id)}">RESEARCHER<br>NAME: ${esc(S.name.trim())}<br>ID: ${esc(S.id)}</div>`:''}
  <div class="hright">${S.id?`<span class="hid">RESEARCH ID<b>${esc(S.id)}</b></span>`:''}
  <button class="hbtn wd" id="wd" aria-label="Achievement Wardrobe, ${S.ach.length} of 3 collected">${I.shirt}<span class="t">Wardrobe</span><span class="n">${S.ach.length}/3</span></button>
@@ -1513,7 +1514,9 @@ function fitVars(){const c=($('#hd').offsetHeight||0)+($('#steps').offsetHeight|
 addEventListener('resize',fitVars);
 function render(){
  if(SHARED){$('#hd').innerHTML='';$('#hd').hidden=true;$('#steps').innerHTML='';$('#app').innerHTML=shareView();shareOn();return}
- const h=(location.hash||'#home').slice(1);const key=R[h]?h:'home';const f=R[key];
+ const h=(location.hash||'#home').slice(1);const key=R[h]?h:'home';
+ if(!hubOK()&&!['home','register','briefing'].includes(key)){go(S.id?'briefing':'register');return}
+ const f=R[key];
  if(key!=='hub')cancelAnimationFrame(raf);
  const html=f();if(!html)return;
  if(!S.visited.includes(key)){S.visited.push(key);save()}
