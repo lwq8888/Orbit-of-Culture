@@ -99,7 +99,8 @@ astro:`<svg viewBox="0 0 60 80" aria-hidden="true"><rect x="16" y="40" width="28
 /* ---------- helpers ---------- */
 const done=k=>!!(S.planets[k]&&S.planets[k].complete);
 const allDone=()=>ORDER.every(done);
-const hubOK=()=>!!S.id&&S.before!=null;/* registered and finished the Mission Briefing */
+const regOK=()=>!!S.id&&!!(S.name||'').trim();/* finished Registration (name typed and Continue pressed) */
+const hubOK=()=>regOK()&&S.before!=null;/* registered and finished the Mission Briefing */
 const go=h=>{location.hash=h};
 const setAcc=(c,c2)=>{document.documentElement.style.setProperty('--acc',c||'#3fd8ff');document.documentElement.style.setProperty('--acc2',c2||'#a99bff')};
 const statusHTML=()=>ORDER.map(k=>`<span class="${done(k)?'d':''}">${P[k].id} ${done(k)?'✓':'○'}</span>`).join('<br>');
@@ -506,7 +507,7 @@ function bookBind(){
  $$('#book [data-turn]').forEach(b=>b.onclick=()=>turn(+b.dataset.turn));
  $$('#bquiz [data-bf]').forEach(b=>b.onclick=()=>{S.before=+b.dataset.bf;save();$$('#bquiz [data-bf]').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-checked',x===b)});const g=$('#begin');if(g)g.removeAttribute('aria-disabled')});
  const bg=$('#book #begin');if(bg)bg.onclick=()=>{if(S.before==null){const o=$('#bquiz .bopts');o.classList.remove('need');void o.offsetWidth;o.classList.add('need');return}go('hub')}}
-R.briefing=()=>{if(!S.id){go('register');return ''}setAcc('#e065a6','#b19ccb');if(bs>1)bs=0;turning=false;
+R.briefing=()=>{if(!regOK()){go('register');return ''}setAcc('#e065a6','#b19ccb');if(bs>1)bs=0;turning=false;
  return `<div class="cstage fade" id="cstage"><div class="console brief ${bs?'p2':''}" id="console">
  <i class="bsheet" aria-hidden="true"></i><i class="broleb" aria-hidden="true"></i><i class="bpink" aria-hidden="true"></i>
  <a class="brole" href="#register" aria-label="Your role: Cultural Researcher. Back to registration"><p>01 Role<br>Cultural Researcher</p><img src="a/reg/body-${S.base>1?0:S.base}.webp" alt=""><span class="brback" aria-hidden="true">◀ BACK TO REGISTRATION</span></a>
@@ -551,7 +552,7 @@ const HBT={nexus:'#95e9ff',ark:'#ffd879',tact:'#e065a6'},HBC={nexus:'#cff5ff',ar
 const HPL={nexus:{c:[1172,273],s:480,lt:'#8fe0f7',id:'#94e2fa'},ark:{c:[725,605],s:420,lt:'#f4d7ae',id:'#ffd879'},tact:{c:[1609,607],s:410,lt:'#fcd0ee',id:'#f088bb'}};
 const HST={none:['Not Started','#d9d3e8'],prog:['In Progress','#ffe1b3'],done:['Completed','#c2f99f']};
 const LOCK=`<svg viewBox="0 0 24 28" width="24" height="28" aria-hidden="true"><path d="M6 12V8a6 6 0 0 1 12 0v4" fill="none" stroke="#fff" stroke-width="3.2"/><rect x="2" y="12" width="20" height="15" rx="3" fill="#fff"/><circle cx="12" cy="18.5" r="2.3" fill="#49496f"/><rect x="11" y="19" width="2" height="4.5" rx="1" fill="#49496f"/></svg>`;
-R.hub=()=>{if(!S.id){go('register');return ''}setAcc('#3fd8ff','#a99bff');cancelAnimationFrame(raf);me={x:960,y:850,f:1};target=null;
+R.hub=()=>{if(!regOK()){go('register');return ''}setAcc('#3fd8ff','#a99bff');cancelAnimationFrame(raf);me={x:960,y:850,f:1};target=null;
  const n=ORDER.filter(done).length,sp=(x,y)=>`<i class="sp" style="--x:${x-9};--y:${y-10};width:18px"></i>`,dt=(x,y)=>`<i class="dt" style="--x:${x-2.5};--y:${y-2.5};width:5px"></i>`;
  return `<div class="cstage fade" id="cstage"><div class="console hub" id="console"><div class="hscn" id="scene"><i class="hbg" aria-hidden="true"></i>
  <div class="stars" aria-hidden="true">${[[528,76],[1606,349],[1398,811],[486,813]].map(a=>sp(...a)).join('')}${[[911,58],[1376,76],[1841,86],[766,138],[1726,138],[1524,188],[476,253],[1770,288],[588,295],[486,407],[1830,424],[1354,496],[493,587],[1069,612],[1222,675],[922,747],[91,797],[1069,799],[1271,805],[1805,838],[324,850],[172,861]].map(a=>dt(...a)).join('')}</div>
@@ -1515,7 +1516,7 @@ addEventListener('resize',fitVars);
 function render(){
  if(SHARED){$('#hd').innerHTML='';$('#hd').hidden=true;$('#steps').innerHTML='';$('#app').innerHTML=shareView();shareOn();return}
  const h=(location.hash||'#home').slice(1);const key=R[h]?h:'home';
- if(!hubOK()&&!['home','register','briefing'].includes(key)){go(S.id?'briefing':'register');return}
+ if(!hubOK()&&!['home','register','briefing'].includes(key)){go(regOK()?'briefing':'register');return}
  const f=R[key];
  if(key!=='hub')cancelAnimationFrame(raf);
  const html=f();if(!html)return;
