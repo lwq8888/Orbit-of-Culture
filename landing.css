@@ -1477,3 +1477,7 @@ body.shpg header,body.shpg #steps{display:none!important}
 .tca .hov{position:absolute;translate:-50% -50%;pointer-events:none;z-index:49;opacity:.35}
 .tca .hov img{display:block;width:100%;height:auto}
 .tca .ghost .g-rot em{position:absolute;left:50%;bottom:calc(100% + 5px);translate:-50% 0;rotate:calc(-1 * var(--r));padding:3px 9px;border-radius:999px;background:#7a3d8f;color:#fff;font:700 12px/1.2 var(--m);font-style:normal;letter-spacing:.03em;white-space:nowrap;box-shadow:0 0 6px #0005;pointer-events:none}
+.qz2 .q2-nl{top:498px;line-height:24px}
+.qz2 .q2-nl small{display:block;margin-top:4px;font:400 15px/20px var(--m);color:#ffffffb3}
+.qz2 .q2-nl{top:510px}
+.qz2 .q2-nt{top:572px}
