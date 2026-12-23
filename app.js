@@ -122,7 +122,7 @@ function header(h){
  const sec=h==='home'?'home':['report','quiz','complete'].includes(h)?'report':['register','briefing'].includes(h)?'':'hub';
  const lock=!allDone();
  const links=[['home','Home'],['hub','Orbit Hub'],['report','Final Report']];
- $('#hd').innerHTML=`<a class="logo" href="#home" aria-label="The Orbit of Culture, home"><img src="a/oc-logo-sm.webp" alt="" width="186" height="83"></a><i class="hdiv" aria-hidden="true"></i>
+ $('#hd').innerHTML=`<a class="logo" href="#home" aria-label="Orbit of Culture, home"><img src="a/oc-logo-sm.webp" alt="" width="186" height="83"></a><i class="hdiv" aria-hidden="true"></i>
  <nav class="main" aria-label="Main">${links.map(([k,t])=>`<a href="#${k}" class="${sec===k?'on':''} ${k==='report'&&lock?'lock':''}" ${k==='report'&&lock?'title="Complete all three planets to unlock the report"':''}>${t}</a>`).join('')}<a href="#" id="pm" aria-haspopup="true">Pages <span class="tri" aria-hidden="true">▼</span></a></nav>
  ${S.id&&S.name.trim()&&h!=='register'?`<div class="hres" aria-label="Researcher ${esc(S.name.trim())}, ID ${esc(S.id)}">RESEARCHER<br>NAME: ${esc(S.name.trim())}<br>ID: ${esc(S.id)}</div>`:''}
  <div class="hright">${S.id?`<span class="hid">RESEARCH ID<b>${esc(S.id)}</b></span>`:''}
@@ -170,7 +170,7 @@ R.home=()=>{setAcc('#ec7fb8','#b19ccb');const d=new Date(),dd=String(d.getDate()
  <section class="ctl vol" aria-label="Volume"><div class="well"><input type="range" id="vol" min="0" max="100" step="5" value="${ui.vol!=null?ui.vol:0}" aria-label="Volume"><span class="val" id="volv" aria-hidden="true"></span><span class="nm" aria-hidden="true">Volume</span></div></section>
  <div class="tv"><div class="scr" id="scr">
   <div class="stars" aria-hidden="true">${sp(97,56,32)}${sp(125,538,32)}${sp(930,297,32)}${dot(55,244,11)}${dot(491,50,11)}${dot(560,316,11)}${dot(789,499,11)}${dot(878,566,11)}${dot(919,153,11)}${dot(956,68,11)}${dot(935,487,11)}${dot(107,445,11)}${dot(167,286,11)}${dot(114,147,11)}${dot(264,528,11)}${dot(72,578,11)}</div>
-  <h1 class="sr">The Orbit of Culture</h1>
+  <h1 class="sr">Orbit of Culture</h1>
   <img class="oclogo" src="a/oc-logo.webp" alt="" width="633" height="282">
   <p class="otag">Explore why analog culture continues to return in a digital society</p>
   <a class="enter" href="#register">Enter Mission</a>
@@ -1430,7 +1430,7 @@ async function makeImage(d){
  const pal={nexus:['#1d2160','#4f4fc0','#f4f2ff'],ark:['#fbe6d4','#f3c2a8','#3a2533'],tact:['#efe8ff','#d9c8ff','#22204a'],report:['#fbf7ff','#e9e2ff','#22204a']}[d.k];
  const gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,pal[0]);gr.addColorStop(1,pal[1]);c.fillStyle=gr;c.fillRect(0,0,W,H);
  const ink=pal[2],acc=d.k==='report'?'#6a3fc0':P[d.k].acc;
- c.fillStyle=ink;c.font='700 30px "Space Mono", monospace';c.fillText('THE ORBIT OF CULTURE',72,96);
+ c.fillStyle=ink;c.font='700 30px "Space Mono", monospace';c.fillText('ORBIT OF CULTURE',72,96);
  c.fillStyle=d.k==='nexus'?acc:'#e2477f';c.font='700 30px "Space Mono", monospace';c.fillText(rep?'RESEARCH REPORT':P[d.k].id+' · '+P[d.k].act.toUpperCase(),72,146);
  c.fillStyle=ink;c.font='700 84px "Space Grotesk", sans-serif';c.fillText(TITLES[d.k],72,248);
  const foot=()=>{c.fillStyle=ink;c.font='400 30px "Space Mono", monospace';c.fillText(d.n?`${d.n} · ${d.i||''} · ${new Date().toLocaleDateString('en-GB')}`:`Cultural Researcher · shared copy · ${new Date().toLocaleDateString('en-GB')}`,72,H-70)};
@@ -1455,7 +1455,7 @@ let DLS=null;try{if(window.claude&&window.claude.use)window.claude.use('download
 async function saveImage(cv,name,blob){blob=blob||await new Promise(r=>cv.toBlob(r,'image/png'));
  if(DLS){try{await DLS.save({filename:name,data:blob});return true}catch(e){if(e&&e.code==='declined')return false}}
  const file=new File([blob],name,{type:'image/png'});
- try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'The Orbit of Culture'});return true}}catch(e){}
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Orbit of Culture'});return true}}catch(e){}
  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();return true}catch(e){return false}}
 /* Save Report: a picture of the report exactly as it is drawn on screen (stage at full 1920 px size, x2),
    without the page buttons. Uses html-to-image (MIT, a/html-to-image.js). */
@@ -1477,17 +1477,17 @@ async function saveDialog(kind,back){
  const cv=kind==='report'?await reportShot():await makeImage(d);const w=$('#shotw');if(!w)return;w.innerHTML=`<img class="shot" src="${cv.toDataURL('image/png')}" alt="${TITLES[kind]} image">`;
  const b=$('#sdl');b.disabled=false;b.onclick=()=>saveImage(cv,fname);
 }
-function shareView(){const d=SHARED;return `<div class="fade" style="max-width:560px;margin:0 auto;text-align:center"><p class="sub">The Orbit of Culture · shared copy</p><h2>${esc(TITLES[d.k]||'Your creation')}</h2>
+function shareView(){const d=SHARED;return `<div class="fade" style="max-width:560px;margin:0 auto;text-align:center"><p class="sub">Orbit of Culture · shared copy</p><h2>${esc(TITLES[d.k]||'Your creation')}</h2>
  <div id="shotw" style="margin:12px 0"><p class="note">Preparing your image…</p></div>
  <button class="btn wide" id="sdl" disabled>⬇ Save to my phone</button><p class="note" style="margin-top:8px">If nothing happens, press and hold the picture and choose Save Image.</p>
- <a class="btn ghost" href="${location.origin+location.pathname}" style="margin-top:12px;display:flex;width:100%;--acc:#a99bff">Explore The Orbit of Culture</a></div>`}
+ <a class="btn ghost" href="${location.origin+location.pathname}" style="margin-top:12px;display:flex;width:100%;--acc:#a99bff">Explore Orbit of Culture</a></div>`}
 async function shareOn(){const d=SHARED;if(!d.k||!TITLES[d.k])return;const cv=d.v2?(d.k==='ark'?await akSheet(d,true):d.k==='tact'?await tcSheet(d,true):await nxSheet(d,true)):await makeImage(d);$('#shotw').innerHTML=`<img class="shot" src="${cv.toDataURL('image/png')}" alt="">`;const b=$('#sdl');b.disabled=false;b.onclick=()=>saveImage(cv,`orbit-of-culture-${d.k}.png`)}
 
 /* router */
 function fitVars(){const c=($('#hd').offsetHeight||0)+($('#steps').offsetHeight||0);document.documentElement.style.setProperty('--chrome',c+'px')}
 addEventListener('resize',fitVars);
 function render(){
- if(SHARED){$('#hd').innerHTML=`<a class="logo" href="${location.origin+location.pathname}">${I.logo}<span>THE ORBIT OF CULTURE<small>SHARED COPY</small></span></a>`;$('#steps').innerHTML='';$('#app').innerHTML=shareView();shareOn();return}
+ if(SHARED){$('#hd').innerHTML=`<a class="logo" href="${location.origin+location.pathname}">${I.logo}<span>ORBIT OF CULTURE<small>SHARED COPY</small></span></a>`;$('#steps').innerHTML='';$('#app').innerHTML=shareView();shareOn();return}
  const h=(location.hash||'#home').slice(1);const key=R[h]?h:'home';const f=R[key];
  if(key!=='hub')cancelAnimationFrame(raf);
  const html=f();if(!html)return;
