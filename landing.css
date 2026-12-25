@@ -1484,3 +1484,7 @@ body.shpg header,body.shpg #steps{display:none!important}
 .qz2 .q2-nt{height:62px;padding:17px 30px}
 /* Pages menu opens right under the Pages button */
 .menu.under{transform-origin:top left}
+/* Pages menu drops down from the button */
+.menu.under{animation:menudrop .3s cubic-bezier(.2,.9,.3,1.1) both;transform-origin:top center}
+@keyframes menudrop{from{opacity:0;transform:translateY(-14px) scaleY(.6)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.menu.under{animation:none}}
