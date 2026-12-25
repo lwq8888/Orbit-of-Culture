@@ -1491,3 +1491,6 @@ body.shpg header,body.shpg #steps{display:none!important}
 .menu.under.closing{animation:menuup .22s ease-in both;pointer-events:none}
 @keyframes menuup{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-14px) scaleY(.6)}}
 @media (prefers-reduced-motion:reduce){.menu.under.closing{animation:none;opacity:0}}
+/* closing: just fade out */
+.menu.under.closing{animation:menufade .22s ease both}
+@keyframes menufade{from{opacity:1}to{opacity:0}}
