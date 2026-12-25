@@ -1482,3 +1482,5 @@ body.shpg header,body.shpg #steps{display:none!important}
 .qz2 .q2-nl{top:510px}
 .qz2 .q2-nt{top:572px}
 .qz2 .q2-nt{height:62px;padding:17px 30px}
+/* Pages menu opens right under the Pages button */
+.menu.under{transform-origin:top left}

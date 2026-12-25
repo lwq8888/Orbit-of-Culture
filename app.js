@@ -138,7 +138,8 @@ function header(h){
  const openMenu=(full,e)=>{e.preventDefault();e.stopPropagation();const m=$('#menu');if(m){m.remove();return}
   const top=full?links.map(([k,t])=>`<a href="#${k}">${k==='report'&&lock?'🔒 ':''}${t}</a>`).join('')+'<hr>':'';
   document.body.insertAdjacentHTML('beforeend',`<nav class="menu" id="menu" aria-label="Pages">${full&&S.id?`<p>Research ID · ${esc(S.id)}</p>`:''}${top}<p>All pages</p>${PAGEORDER.map(v=>v==='home'||S.visited.includes(v)||v===h?`<a href="#${v}" class="mpg ${v===h?'on':''}">${LABEL[v]}</a>`:`<span class="mpg lk" aria-disabled="true" title="Not reached yet">${LABEL[v]}${MLOCK}</span>`).join('')}</nav>`)};
- const pm=$('#pm');if(pm)pm.onclick=e=>openMenu(false,e);
+ const pm=$('#pm');if(pm)pm.onclick=e=>{openMenu(false,e);const m=$('#menu');if(m){const r=pm.getBoundingClientRect();m.style.left=r.left+'px';m.style.right='auto';m.style.top=(r.bottom+8)+'px';m.style.minWidth=Math.max(r.width,240)+'px';m.classList.add('under')}};
+ addEventListener('resize',()=>{const m=$('#menu.under');if(m)m.remove()});
  $('#mn').onclick=e=>openMenu(true,e);
  $('#wd').onclick=wardrobe;$('#so').onclick=startOver;
 }
