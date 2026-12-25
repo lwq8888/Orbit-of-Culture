@@ -1488,3 +1488,6 @@ body.shpg header,body.shpg #steps{display:none!important}
 .menu.under{animation:menudrop .3s cubic-bezier(.2,.9,.3,1.1) both;transform-origin:top center}
 @keyframes menudrop{from{opacity:0;transform:translateY(-14px) scaleY(.6)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.menu.under{animation:none}}
+.menu.under.closing{animation:menuup .22s ease-in both;pointer-events:none}
+@keyframes menuup{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-14px) scaleY(.6)}}
+@media (prefers-reduced-motion:reduce){.menu.under.closing{animation:none;opacity:0}}
